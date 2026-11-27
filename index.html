@@ -77,8 +77,8 @@ main{padding-block:clamp(24px,4vw,48px)}
 .meta{font-size:14px;color:var(--mute)}
 .join{display:flex;gap:8px;flex-wrap:wrap}.join input{flex:1 1 160px}
 .btn,button{font:700 15px Manrope,sans-serif;border:0;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--plum);color:#fff}
-:root[data-theme=dark] .btn,:root[data-theme=dark] button{background:var(--gold);color:#2a1700}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.btn,button){background:var(--gold);color:#2a1700}}
+:where(:root[data-theme=dark]) :is(.btn,button){background:var(--gold);color:#2a1700}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) :is(.btn,button){background:var(--gold);color:#2a1700}}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 button.link{background:none;color:var(--gold-ink);padding:0;min-height:32px;text-decoration:underline}
 button.danger{background:transparent;color:var(--bad);border:1px solid currentColor}
@@ -213,11 +213,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="config.js"></script>
 <script>
 {
-/* ===== Settings: paste your Supabase details here to go live. Leave blank for demo mode. ===== */
-const CONFIG = { SUPABASE_URL: "https://owiewmxlkwnltpsemrro.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93aWV3bXhsa3dubHRwc2VtcnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzM2MzUsImV4cCI6MjExMTMwOTYzNX0.I0VsuY5EXIu8L0hSmPv1qJWmNUUt39pEXdE9EfS2eQw" };
-const LIVE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+/* ===== Settings live in config.js (so updating this file never wipes them). No config.js = demo mode. ===== */
+const CONFIG = window.QMC_CONFIG || {};
+const LIVE = /^https:\/\//.test(CONFIG.SUPABASE_URL || '') && !!CONFIG.SUPABASE_ANON_KEY && !/PASTE/.test(CONFIG.SUPABASE_ANON_KEY);
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -346,10 +347,11 @@ async function liveBackend(){
   const withUrl = rows => (rows || []).map(p => ({...p, url:url(p.path)}));
   return {
     async loadPublic(){
+      const tag = (name, pr) => pr.catch(e => { throw new Error(name + ': ' + e.message); });
       const [outreaches, expenses, volunteers, totals, photos, wins] = await Promise.all([
-        q(sb.from('outreaches').select('*')), q(sb.from('expenses').select('*').order('created_at')),
-        q(sb.from('volunteers').select('outreach_id,name').order('created_at')), rpc('public_totals'),
-        q(sb.from('photos').select('*').eq('approved', true).order('created_at', {ascending:false})), rpc('public_wins')]);
+        tag('outreaches', q(sb.from('outreaches').select('*'))), tag('expenses', q(sb.from('expenses').select('*').order('created_at'))),
+        tag('volunteers', q(sb.from('volunteers').select('outreach_id,name').order('created_at'))), tag('totals', rpc('public_totals')),
+        tag('photos', q(sb.from('photos').select('*').eq('approved', true).order('created_at', {ascending:false}))), tag('suggestions', rpc('public_wins'))]);
       return {outreaches, expenses, volunteers, totals, photos:withUrl(photos), wins};
     },
     volunteer: (outreach_id, name) => q(sb.from('volunteers').insert({outreach_id, name})),
@@ -466,7 +468,11 @@ function renderAll(){
 
 async function refresh(){
   try { D = await api.loadPublic(); renderAll(); }
-  catch(e) { $('#feature').innerHTML = `<p class="k">Couldn't load</p><p class="sub">${esc(e.message)}</p><button type="button" class="btn" id="retry">Try again</button>`; }
+  catch(e) {
+    $('#feature').innerHTML = `<p class="k">Couldn't load</p><p class="sub">${esc(e.message)}</p><button type="button" class="btn" id="retry">Try again</button>`;
+    $('#olist').innerHTML = `<div class="empty">Couldn't load outreaches: ${esc(e.message)}</div>`;
+    toast("Saved, but the page couldn't reload: " + e.message);
+  }
 }
 
 /* ===== Views (hash) ===== */
