@@ -136,6 +136,8 @@ label{display:block;font-weight:700;font-size:14px}label>:is(input,select,textar
 .prayers li.next{background:var(--gold);border-color:var(--gold);color:#2a1700}
 .prayers li.next span{color:#4a3300}
 .deen-next{font-size:14px;color:#f6e6bd;white-space:nowrap}
+.fastnote{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(214,169,58,.55);border-radius:10px;color:#f6e6bd;font-size:15px;display:grid;gap:2px}
+.fastnote[hidden]{display:none}.fastnote b{color:var(--gold)}.fastnote small{color:#cdbde3;font-size:13px}
 .deen-note{font-size:12px;color:#b9a8d2;padding-bottom:12px;margin:0}
 .exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
 .ex{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;justify-items:start;gap:4px;background:var(--card)}
@@ -143,6 +145,40 @@ label{display:block;font-weight:700;font-size:14px}label>:is(input,select,textar
 .ex .role{font-size:13px;font-weight:700;color:var(--gold-ink)}
 .ex h3{font-size:18px}
 .ex .ph-no{font-size:14px;color:var(--mute);white-space:nowrap}
+
+.give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 28px;align-items:center;background:var(--plum);color:#fff;border-radius:var(--r);padding:clamp(18px,3vw,26px);margin-bottom:24px}
+.give h3{color:var(--gold)}.give p{margin:6px 0 0;color:#e2d4f4;font-size:15px}
+.give dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.give dt{font-size:12px;color:#cdbde3}.give dd{margin:2px 0 0;font:700 18px Outfit,system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.give .num{letter-spacing:.04em;white-space:nowrap}
+.give button{background:var(--gold);color:#2a1700;min-height:36px;padding:0 14px;font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.wa svg{flex:none}
+.acts button{min-height:40px;font-size:14px}
+.ram{display:grid;gap:22px}
+.ram-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
+.ram-day{background:var(--plum);color:#fff;border-radius:var(--r);padding:24px;display:grid;align-content:center;gap:4px}
+.ram-day span{color:#d9c8ef;font-size:14px}.ram-day b{font:800 clamp(44px,7vw,64px)/1 Outfit,system-ui,sans-serif;color:var(--gold)}
+.ram-times{border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center}
+.ram-times div{display:grid}.ram-times span{font-size:13px;color:var(--mute)}.ram-times b{font:800 clamp(28px,4vw,36px)/1.1 Outfit,system-ui,sans-serif;white-space:nowrap}
+.ram-times p{grid-column:1/-1;margin:0;font-weight:700;color:var(--gold-ink)}
+.ram-times small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.ten{background:var(--gold);color:#2a1700;border-radius:12px;padding:12px 16px;font-weight:700}
+.rquote{margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-size:18px;max-width:62ch}
+.rquote cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+.dua{background:var(--soft);border-radius:var(--r);padding:20px;display:grid;gap:8px}
+.dua .ar{font:400 24px/1.8 Amiri,serif;text-align:right}
+.dua p{margin:0;font-size:15px;color:var(--mute)}
+.juz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,104px),1fr));gap:8px}
+.juz button{display:grid;gap:2px;text-align:left;min-height:64px;padding:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.juz button b{font:800 18px Outfit,system-ui,sans-serif}
+.juz button span{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.juz button.claimed{border-color:var(--gold);background:light-dark(#fdf6e3,#2b2212)}
+.juz button.done{background:var(--plum);border-color:var(--plum);color:#fff}.juz button.done span{color:#e2d4f4}
+.juz button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+#juzAct:empty{display:none}
+@media(max-width:820px){.give,.ram-top{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px}
 @media(max-width:820px){.hero-grid,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.tabrow a{padding:14px 8px}.ring{grid-template-columns:110px minmax(0,1fr)}.ring svg{width:110px;height:110px}}
@@ -177,12 +213,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
       <span class="deen-next" id="nextP"></span>
       <ul class="prayers" id="prayers"></ul>
     </div>
+    <p class="fastnote" id="fast" hidden></p>
     <p class="deen-note" id="deenNote"></p>
   </div>
 </section>
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap tabrow">
+    <a href="#ramadan" data-v="ramadan" id="ramTab" hidden>Ramadan</a>
     <a href="#outreaches" data-v="outreaches">Outreaches</a>
     <a href="#gallery" data-v="gallery">Gallery</a>
     <a href="#suggestions" data-v="suggestions">Suggestion box</a>
@@ -192,8 +230,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </nav>
 
 <main class="wrap">
+  <section id="v-ramadan" class="view" hidden>
+    <div class="vhead"><h2>Ramadan Mubarak</h2><p id="ramSub">May Allah accept our fasting, prayers and charity.</p></div>
+    <div class="ram" id="ram"></div>
+  </section>
+
   <section id="v-outreaches" class="view">
     <div class="vhead"><h2>Outreaches</h2><p>Every programme: what it needs, who's coming and where the money went.</p></div>
+    <section class="give" id="give" hidden aria-labelledby="giveTitle">
+      <div><h3 id="giveTitle">How to give</h3><p id="giveNote"></p></div>
+      <dl id="giveDl"></dl>
+    </section>
     <div id="olist" class="olist"></div>
   </section>
 
@@ -297,6 +344,59 @@ const VERSES = [
   }
 }
 
+/* ===== Ramadan content ===== */
+const RAMADAN_HADITH = [
+  ['Whoever fasts Ramadan out of faith and in hope of reward will have his previous sins forgiven.', 'Sahih al-Bukhari & Muslim'],
+  ['Whoever gives iftar to a fasting person will have a reward like his, without anything being taken from the fasting person\'s reward.', "Jami' at-Tirmidhi"],
+  ['Take suhoor, for in suhoor there is blessing.', 'Sahih al-Bukhari & Muslim'],
+  ['People will remain upon goodness as long as they hasten to break the fast.', 'Sahih al-Bukhari & Muslim'],
+  ['Fasting is a shield.', 'Sahih al-Bukhari & Muslim'],
+  ['O you who believe, fasting is prescribed for you as it was prescribed for those before you, so that you may attain taqwa.', "Qur'an 2:183"],
+  ['The month of Ramadan is the one in which the Qur\'an was revealed, a guidance for mankind.', "Qur'an 2:185"],
+  ['When Ramadan begins, the gates of Paradise are opened, the gates of Hell are closed and the devils are chained.', 'Sahih al-Bukhari & Muslim'],
+  ['Whoever does not give up false speech and acting upon it, Allah has no need of him giving up his food and drink.', 'Sahih al-Bukhari'],
+  ['Whoever stands in prayer on Laylat al-Qadr out of faith and in hope of reward will have his previous sins forgiven.', 'Sahih al-Bukhari & Muslim'],
+  ['Seek Laylat al-Qadr in the odd nights of the last ten nights of Ramadan.', 'Sahih al-Bukhari']
+];
+/* ===== Sunnah fast reminders ===== */
+const FASTS = {
+  arafah:['the day of Arafah', 'Fasting the day of Arafah expiates the sins of the previous year and the coming year.', 'Sahih Muslim'],
+  ashura:['Ashura', 'Fasting the day of Ashura expiates the sins of the previous year.', 'Sahih Muslim'],
+  tasua:['the 9th of Muharram, the day before Ashura', 'If I live until next year, I will fast the ninth as well.', 'Sahih Muslim'],
+  white:['one of the white days (13th to 15th of the Hijri month)', 'Fasting three days of every month is like fasting the whole year.', 'Sahih al-Bukhari & Muslim'],
+  mon:['Monday', 'That is the day I was born and the day revelation came to me.', 'Sahih Muslim'],
+  thu:['Thursday', 'Deeds are presented on Mondays and Thursdays, and I love for my deeds to be presented while I am fasting.', "Jami' at-Tirmidhi"]
+};
+function hijriMD(d){
+  try { const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'numeric', timeZone:'UTC'}).formatToParts(d); return {m:+p.find(x => x.type === 'month').value, d:+p.find(x => x.type === 'day').value}; }
+  catch(e) { return null; }
+}
+function fastReasons(dayStr){
+  const d = new Date(dayStr + 'T12:00:00Z'), h = hijriMD(d), wd = d.getUTCDay(), out = [];
+  if (!h || h.m === 9 || (h.m === 10 && h.d === 1) || (h.m === 12 && h.d >= 10 && h.d <= 13)) return out; // Ramadan, Eid, Tashreeq
+  if (h.m === 12 && h.d === 9) out.push('arafah');
+  if (h.m === 1 && h.d === 10) out.push('ashura');
+  if (h.m === 1 && h.d === 9) out.push('tasua');
+  if (h.d >= 13 && h.d <= 15) out.push('white');
+  if (wd === 1) out.push('mon');
+  if (wd === 4) out.push('thu');
+  return out;
+}
+function renderFast(now, today, tomorrowFajr, city){
+  const el = $('#fast');
+  if (ramadanState()) { el.hidden = true; return; }
+  const todayStr = now.toLocaleDateString('en-CA', {timeZone:TZ}), evening = now >= today.maghrib;
+  const dayStr = evening ? new Date(new Date(todayStr + 'T12:00:00Z').getTime() + 864e5).toISOString().slice(0, 10) : todayStr;
+  const rs = fastReasons(dayStr);
+  if (!rs.length) { el.hidden = true; return; }
+  const names = rs.map(k => FASTS[k][0]), what = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
+  const when = evening ? 'Tomorrow' : 'Today', h = FASTS[rs[0]];
+  const tip = evening ? `Suhoor ends at ${tfmt(tomorrowFajr)} (${city}).` : now < today.fajr ? `Suhoor ends at ${tfmt(today.fajr)} (${city}).` : `If you're fasting, iftar is at ${tfmt(today.maghrib)} (${city}).`;
+  el.innerHTML = `<span><b>${when} is ${esc(what)}</b>, a sunnah fast. ${esc(tip)}</span><small>"${esc(h[1])}" (${esc(h[2])})</small>`;
+  el.hidden = false;
+}
+let PRAY = null; // filled by the prayer-times module: {city, fajr, maghrib, nextFajr}
+
 /* ===== Prayer times, Hijri date, Qibla, Jumu'ah ===== */
 const CITIES = [['Lagos', 6.5244, 3.3792], ['Ota', 6.6804, 3.2356], ['Abeokuta', 7.1475, 3.3619], ['Badagry', 6.4316, 2.8876],
   ['Ibadan', 7.3775, 3.947], ['Ilorin', 8.4966, 4.5421], ['Abuja', 9.0765, 7.3986], ['Kano', 12.0022, 8.592]];
@@ -327,6 +427,9 @@ async function startPrayerTimes(){
     $('#greg').textContent = now.toLocaleDateString('en-GB', {timeZone:TZ, weekday:'long', day:'numeric', month:'long', year:'numeric'}) + (isFri ? " · Jumu'ah Mubarak, remember Surah Al-Kahf" : '');
     $('#deenNote').textContent = `Qibla from ${c[0]}: ${Math.round(A.Qibla(coords))}° from north (roughly east-northeast). Times are Nigeria time (WAT), calculated with the Muslim World League method, so follow your local masjid if they differ. The Hijri date may differ by a day from local moon sighting.`;
     $('#deen').hidden = false;
+    PRAY = {city:c[0], fajr:today.fajr, maghrib:today.maghrib, nextFajr:new A.PrayerTimes(coords, new Date(now.getTime() + 864e5), params).fajr};
+    renderFast(now, today, PRAY.nextFajr, c[0]);
+    renderRamTimes();
   };
   sel.addEventListener('change', () => { store.set('qmc-city', sel.value); draw(); });
   draw(); clearInterval(timer); timer = setInterval(draw, 30000);
@@ -359,6 +462,8 @@ function seed(){
       {id:'e5', outreach_id:o3, item:'Ram (2)', amount:340000}, {id:'e6', outreach_id:o3, item:'Bags & packaging', amount:26000}, {id:'e7', outreach_id:o3, item:'Transport', amount:30000}
     ],
     volunteers: [{outreach_id:o1, name:'Aisha'}, {outreach_id:o1, name:'Tunde'}, {outreach_id:o1, name:'Sodiq'}],
+    site: {bank:'United Bank for Africa (UBA)', account_name:'Abdul-Rahman Abiodun Ibraheem', account_number:'2322260418', give_note:'Use "Donation" as the reference. Every naira goes to our outreaches.', khatm_count:0, ramadan_start:''},
+    khatm: Array.from({length:30}, (_, i) => ({juz:i + 1, name:[1,2,3,7,8,12].includes(i + 1) ? ['Aisha','Tunde','Maryam','Sodiq','Yusuf','Fatimah'][[1,2,3,7,8,12].indexOf(i + 1)] : null, done:[1,2,7].includes(i + 1)})),
     excos: [
       {id:'x1', name:'Sample name', role:'Amir', phone:'', sort:1},
       {id:'x2', name:'Sample name', role:'Ameerah', phone:'', sort:2},
@@ -382,7 +487,7 @@ function seed(){
   };
 }
 function demoBackend(){
-  const KEY = 'qmc-demo-v3';
+  const KEY = 'qmc-demo-v4';
   let s = null; try { s = JSON.parse(store.get(KEY)); } catch(e) {}
   if (!s) s = seed();
   const save = () => store.set(KEY, JSON.stringify(s));
@@ -396,7 +501,7 @@ function demoBackend(){
       });
       return {outreaches:s.outreaches, expenses:s.expenses, volunteers:s.volunteers, totals,
         photos:s.photos.filter(p => p.approved), wins:s.suggestions.filter(x => x.status === 'planned' || x.status === 'done'),
-        excos:(s.excos || []).slice().sort((a, b) => a.sort - b.sort)};
+        excos:(s.excos || []).slice().sort((a, b) => a.sort - b.sort), site:s.site || {}, khatm:s.khatm || []};
     },
     async volunteer(outreach_id, name){ s.volunteers.push({outreach_id, name}); save(); },
     async suggest(body, name){ s.suggestions.unshift({id:uid(), body, name, status:'new', created_at:new Date().toISOString()}); save(); },
@@ -404,6 +509,8 @@ function demoBackend(){
       const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
       s.photos.push({id:uid(), url, approved:false, ...meta}); if (!save()) toast('Too big to keep on this device, but it works in this visit');
     },
+    async claimJuz(juz, name){ const j = s.khatm.find(x => x.juz === juz); if (j.name) throw new Error('Someone has just claimed that juz'); j.name = name; save(); },
+    async completeJuz(juz){ const j = s.khatm.find(x => x.juz === juz); if (!j.name) throw new Error('Claim it first'); j.done = true; save(); },
     async uploadCover(blob){ return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); },
     admin: {
       async check(p){ return p === '1234'; },
@@ -419,6 +526,9 @@ function demoBackend(){
       async deleteSuggestion(p, id){ need(p); s.suggestions = s.suggestions.filter(x => x.id !== id); save(); },
       async pendingPhotos(p){ need(p); return s.photos.filter(x => !x.approved); },
       async reviewPhoto(p, id, ok){ need(p); if (ok) s.photos.find(x => x.id === id).approved = true; else s.photos = s.photos.filter(x => x.id !== id); save(); },
+      async saveSite(p, x){ need(p); s.site = {...s.site, ...x}; save(); },
+      async resetKhatm(p){ need(p); if (s.khatm.every(j => j.done)) s.site.khatm_count = (s.site.khatm_count || 0) + 1; s.khatm.forEach(j => { j.name = null; j.done = false; }); save(); },
+      async releaseJuz(p, juz){ need(p); const j = s.khatm.find(x => x.juz === juz); if (j) { j.name = null; j.done = false; } save(); },
       async saveExco(p, x){ need(p); s.excos = s.excos || []; if (x.id) Object.assign(s.excos.find(e => e.id === x.id), x); else s.excos.push({...x, id:uid()}); save(); },
       async deleteExco(p, id){ need(p); s.excos = s.excos.filter(e => e.id !== id); save(); },
       async setPasscode(){ throw new Error('Not available in demo mode'); }
@@ -442,8 +552,11 @@ async function liveBackend(){
         tag('outreaches', q(sb.from('outreaches').select('*'))), tag('expenses', q(sb.from('expenses').select('*').order('created_at'))),
         tag('volunteers', q(sb.from('volunteers').select('outreach_id,name').order('created_at'))), tag('totals', rpc('public_totals')),
         tag('photos', q(sb.from('photos').select('*').eq('approved', true).order('created_at', {ascending:false}))), tag('suggestions', rpc('public_wins'))]);
-      const excos = await q(sb.from('excos').select('*').order('sort')).catch(() => []);
-      return {outreaches, expenses, volunteers, totals, photos:withUrl(photos), wins, excos};
+      const [excos, site, khatm] = await Promise.all([
+        q(sb.from('excos').select('*').order('sort')).catch(() => []),
+        q(sb.from('site').select('*').eq('id', 1).maybeSingle()).catch(() => null),
+        q(sb.from('khatm').select('*').order('juz')).catch(() => [])]);
+      return {outreaches, expenses, volunteers, totals, photos:withUrl(photos), wins, excos, site:site || {}, khatm};
     },
     volunteer: (outreach_id, name) => q(sb.from('volunteers').insert({outreach_id, name})),
     suggest: (body, name) => q(sb.from('suggestions').insert({body, name:name || null})),
@@ -452,6 +565,8 @@ async function liveBackend(){
       await q(sb.storage.from('photos').upload(path, blob, {contentType:'image/jpeg'}));
       await q(sb.from('photos').insert({path, outreach_id:meta.outreach_id || null, caption:meta.caption || null, uploader:meta.uploader || null}));
     },
+    claimJuz: async (juz, name) => { if (!(await rpc('claim_juz', {p_juz:juz, p_name:name}))) throw new Error('Someone has just claimed that juz'); },
+    completeJuz: (juz) => rpc('complete_juz', {p_juz:juz}),
     async uploadCover(blob){
       const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       await q(sb.storage.from('photos').upload(path, blob, {contentType:'image/jpeg'}));
@@ -471,6 +586,9 @@ async function liveBackend(){
       deleteSuggestion: (p, id) => rpc('admin_delete_suggestion', {p_pass:p, p_id:id}),
       pendingPhotos: async p => withUrl(await rpc('admin_pending_photos', {p_pass:p})),
       reviewPhoto: (p, id, ok) => rpc('admin_review_photo', {p_pass:p, p_id:id, p_approve:ok}),
+      saveSite: (p, x) => rpc('admin_save_site', {p_pass:p, s:x}),
+      resetKhatm: p => rpc('admin_reset_khatm', {p_pass:p}),
+      releaseJuz: (p, juz) => rpc('admin_release_juz', {p_pass:p, p_juz:juz}),
       saveExco: (p, x) => rpc('admin_save_exco', {p_pass:p, e:x}),
       deleteExco: (p, id) => rpc('admin_delete_exco', {p_pass:p, p_id:id}),
       setPasscode: (p, n) => rpc('admin_set_passcode', {p_pass:p, p_new:n})
@@ -479,7 +597,23 @@ async function liveBackend(){
 }
 
 /* ===== State & rendering ===== */
-let api = null, D = {outreaches:[], expenses:[], volunteers:[], totals:[], photos:[], wins:[], excos:[]}, gFilter = 'all';
+let api = null, D = {outreaches:[], expenses:[], volunteers:[], totals:[], photos:[], wins:[], excos:[], site:{}, khatm:[]}, gFilter = 'all', juzSel = 0;
+const siteUrl = () => location.origin + location.pathname;
+const giving = () => D.site && D.site.account_number ? D.site : null;
+const WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.4 2.4.3.2.5.1.6 0l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.1-.5 1.5-.5.5-1.4.9-2.2.8-1-.1-2.6-.7-4.2-2.2-1.4-1.3-2.2-2.8-2.4-3.6-.2-.9.1-1.8.6-2.3z"/></svg>';
+function shareText(o){
+  const g = giving(), lines = [`*${o.title}*`, `${fmtDate(o.date)}${o.location ? ' · ' + o.location : ''}`];
+  if (o.description) lines.push('', o.description);
+  if (o.status !== 'completed') {
+    if (o.target) lines.push('', `Raised so far: ${naira(o.raised)} of ${naira(o.target)}`);
+    if (g) lines.push('', `To give: ${g.bank} · ${g.account_number} · ${g.account_name}${g.give_note ? '\n' + g.give_note : ''}`);
+    lines.push('', `Volunteer or see details: ${siteUrl()}#outreaches`);
+  } else {
+    lines.push('', `${naira(o.raised)} raised${o.spent ? ', ' + naira(o.spent) + ' spent' : ''}. See where it went and the photos: ${siteUrl()}#outreaches`);
+  }
+  lines.push('', 'Quasar Muslim Community');
+  return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+}
 const initials = n => String(n || '?').replace(/^(sample name)$/i, '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
 const order = {ongoing:0, upcoming:1, completed:2};
 function enriched(){
@@ -514,7 +648,7 @@ function renderFeature(list){
       <div><div class="big">${esc(naira(f.raised))}</div><p class="sub">raised${f.target ? ' of ' + esc(naira(f.target)) : ' so far'}${!f.target ? '' : f.target > f.raised ? `<br>${esc(naira(f.target - f.raised))} to go` : '<br>Target reached, alhamdulillah'}</p></div>
     </div>`}
     <p class="sub">${esc(f.location || '')}${f.vols.length ? ` · ${f.vols.length} volunteer${f.vols.length > 1 ? 's' : ''}` : ''}</p>
-    <button type="button" class="btn" data-goto="${esc(f.id)}">See details</button>`;
+    <div class="acts"><button type="button" class="btn" data-goto="${esc(f.id)}" style="flex:1">See details</button><a class="wa" href="${esc(shareText(f))}" target="_blank" rel="noopener">${WA_ICON}Share</a></div>`;
 }
 
 function renderOutreaches(list){
@@ -535,6 +669,7 @@ function renderOutreaches(list){
         ${o.expenses.length ? `<ul class="ledger">${o.expenses.map(e => `<li><span>${esc(e.item)}</span><span>${esc(naira(e.amount))}</span></li>`).join('')}<li><b>Balance</b><b>${esc(naira(o.raised - o.spent))}</b></li></ul>` : '<p class="meta">Nothing spent yet.</p>'}
       </details>
       ${o.status !== 'completed' ? `<form class="join" data-join="${esc(o.id)}"><input maxlength="60" placeholder="Your name" aria-label="Your name to volunteer" required><button type="submit">Volunteer</button></form>` : ''}
+      <div class="acts"><a class="wa" href="${esc(shareText(o))}" target="_blank" rel="noopener">${WA_ICON}Share on WhatsApp</a>${o.status !== 'completed' && giving() ? '<button type="button" class="ghost" data-give>How to give</button>' : ''}</div>
       <p class="meta">${o.vols.length ? `${o.vols.length} volunteer${o.vols.length > 1 ? 's' : ''}: ${o.vols.map(esc).join(', ')}` : 'No volunteers yet'}${o.nPhotos ? ` · <button type="button" class="link" data-photos="${esc(o.id)}">${o.nPhotos} photo${o.nPhotos > 1 ? 's' : ''}</button>` : ''}</p>
     </article>`;
   }).join('');
@@ -553,6 +688,58 @@ function renderWins(){
   $('#wins').innerHTML = D.wins.length ? D.wins.map(w => `<li><span class="pill ${w.status === 'done' ? 'completed' : 'ongoing'}">${esc(SSTATUS[w.status])}</span><span>${esc(w.body)}</span></li>`).join('') : '<li class="meta">When the excos act on a suggestion, it shows up here.</li>';
 }
 
+function renderGive(){
+  const g = giving(), box = $('#give');
+  box.hidden = !g; if (!g) return;
+  $('#giveNote').textContent = g.give_note || 'Every naira goes to our outreaches.';
+  $('#giveDl').innerHTML = `<div><dt>Bank</dt><dd>${esc(g.bank)}</dd></div><div><dt>Account name</dt><dd>${esc(g.account_name)}</dd></div>
+    <div><dt>Account number</dt><dd><span class="num">${esc(g.account_number)}</span><button type="button" data-copy="${esc(g.account_number)}">Copy</button></dd></div>`;
+}
+
+function ramadanState(){
+  if (store.get('qmc-ram-preview') === '1') return {day:11, preview:true};
+  const todayStr = new Date().toLocaleDateString('en-CA', {timeZone:TZ});
+  const start = D.site && D.site.ramadan_start;
+  if (start) {
+    const d = Math.round((new Date(todayStr + 'T00:00:00') - new Date(start + 'T00:00:00')) / 864e5) + 1;
+    if (d > -60 && d < 36) return d >= 1 && d <= 30 ? {day:d} : null;
+  }
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'numeric', timeZone:TZ}).formatToParts(new Date());
+    const m = +parts.find(p => p.type === 'month').value, d = +parts.find(p => p.type === 'day').value;
+    return m === 9 ? {day:d} : null;
+  } catch(e) { return null; }
+}
+function renderRamTimes(){
+  const el = $('#ramTimes'); if (!el) return;
+  if (!PRAY) { el.innerHTML = '<small>Loading suhoor and iftar times…</small>'; return; }
+  const now = new Date(), toIftar = PRAY.maghrib > now && PRAY.fajr < now, target = toIftar ? PRAY.maghrib : (PRAY.fajr > now ? PRAY.fajr : PRAY.nextFajr);
+  const mins = Math.max(0, Math.round((target - now) / 6e4));
+  el.innerHTML = `<div><span>Suhoor ends (Fajr)</span><b>${tfmt(PRAY.fajr > now || toIftar ? PRAY.fajr : PRAY.nextFajr)}</b></div><div><span>Iftar (Maghrib)</span><b>${tfmt(PRAY.maghrib)}</b></div>
+    <p>${toIftar ? 'Iftar' : 'Suhoor ends'} in ${mins >= 60 ? Math.floor(mins / 60) + 'h ' : ''}${mins % 60}m</p><small>For ${esc(PRAY.city)}. Change the city in the prayer times bar above.</small>`;
+}
+function renderRamadan(){
+  const R = ramadanState();
+  $('#ramTab').hidden = !R;
+  if (!R) return;
+  const gen = RAMADAN_HADITH.slice(0, 9), last = RAMADAN_HADITH.slice(9), h = R.day >= 21 ? [...last, ...gen][(R.day - 21) % (last.length + gen.length)] : gen[(R.day - 1) % gen.length], ks = D.khatm || [], done = ks.filter(j => j.done).length, claimed = ks.filter(j => j.name).length;
+  $('#ramSub').textContent = R.preview ? 'Preview of Ramadan mode on this device (switch it off in Exco → Settings).' : 'May Allah accept our fasting, prayers and charity.';
+  const sel = ks.find(j => j.juz === juzSel);
+  $('#ram').innerHTML = `<div class="ram-top">
+      <div class="ram-day"><span>Ramadan</span><b>Day ${R.day}</b><span>of 30</span></div>
+      <div class="ram-times" id="ramTimes"></div>
+    </div>
+    ${R.day >= 21 ? '<div class="ten">The last ten nights: seek Laylat al-Qadr in the odd nights, and increase in prayer, Qur\'an and charity.</div>' : ''}
+    <blockquote class="rquote">${esc(h[0])}<cite>${esc(h[1])}</cite></blockquote>
+    <div class="dua"><h3>Du'a when breaking the fast</h3><div class="ar" lang="ar" dir="rtl">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ</div><p>Dhahaba al-zama', wa abtallat al-'urooq, wa thabata al-ajr, in sha Allah. "The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills." (Sunan Abi Dawud)</p></div>
+    <div><h3>Group Qur'an khatm</h3><p class="note" style="margin:6px 0 14px">Claim a juz, read it, then tick it off. ${done} of 30 read, ${claimed} claimed${D.site && D.site.khatm_count ? ` · Completed together ${D.site.khatm_count} time${D.site.khatm_count > 1 ? 's' : ''}, alhamdulillah` : ''}.</p>
+      <div class="meter" style="margin-bottom:14px"><i style="width:${Math.round(done / 30 * 100)}%"></i></div>
+      <div class="juz">${ks.map(j => `<button type="button" data-juz="${j.juz}" class="${j.done ? 'done' : j.name ? 'claimed' : ''}" aria-pressed="${j.juz === juzSel}"><b>Juz ${j.juz}</b><span>${j.done ? 'Read · ' + esc(j.name) : j.name ? esc(j.name) : 'Free'}</span></button>`).join('') || '<p class="empty">The khatm hasn\'t been set up yet.</p>'}</div>
+      <div id="juzAct" style="margin-top:14px">${!sel ? '' : sel.done ? `<p class="note">Juz ${sel.juz} has been read by ${esc(sel.name)}. Barakallahu feek!</p>` : sel.name ? `<div class="panel"><p class="note" style="margin:0">Juz ${sel.juz} is being read by <b>${esc(sel.name)}</b>.</p><button type="button" class="btn" data-juzdone="${sel.juz}">Mark Juz ${sel.juz} as read</button></div>` : `<form class="panel join" data-claim="${sel.juz}"><input maxlength="40" placeholder="Your name" aria-label="Your name" required><button type="submit">Claim Juz ${sel.juz}</button></form>`}</div>
+    </div>`;
+  renderRamTimes();
+}
+
 function renderExcos(){
   const xs = D.excos || [];
   $('#exlist').innerHTML = xs.length ? xs.map(x => `<article class="ex"><div class="av" aria-hidden="true">${esc(initials(x.name))}</div><span class="role">${esc(x.role)}</span><h3>${esc(x.name)}</h3>${x.phone ? `<span class="ph-no">${esc(x.phone)}</span>` : ''}</article>`).join('') : '<div class="empty">The exco list has not been added yet.</div>';
@@ -560,7 +747,10 @@ function renderExcos(){
 
 function renderAll(){
   const list = enriched();
-  renderFeature(list); renderOutreaches(list); renderGallery(list); renderWins(); renderExcos();
+  renderFeature(list); renderOutreaches(list); renderGallery(list); renderWins(); renderExcos(); renderGive(); renderRamadan();
+  const R = ramadanState();
+  if (R) $('#ramadan').textContent = `Ramadan Mubarak · Day ${R.day}`, $('#ramadan').hidden = false;
+  show();
   const done = list.filter(o => o.status === 'completed').length;
   $('#count').textContent = `${done} outreach${done === 1 ? '' : 'es'} completed`;
 }
@@ -575,9 +765,10 @@ async function refresh(){
 }
 
 /* ===== Views (hash) ===== */
-const VIEWS = ['outreaches', 'gallery', 'suggestions', 'excos'];
+const VIEWS = ['ramadan', 'outreaches', 'gallery', 'suggestions', 'excos'];
 function show(){
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'outreaches';
+  const ram = !$('#ramTab').hidden, h = location.hash.slice(1);
+  const v = VIEWS.includes(h) && (h !== 'ramadan' || ram) ? h : ram ? 'ramadan' : 'outreaches';
   for (const n of VIEWS) $('#v-' + n).hidden = n !== v;
   document.querySelectorAll('.tabrow a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
@@ -598,6 +789,17 @@ document.addEventListener('click', e => {
   }
   const pb = e.target.closest('[data-poster]');
   if (pb) { const o = D.outreaches.find(x => x.id === pb.dataset.poster); if (o && o.cover) { $('#lbImg').src = o.cover; $('#lbImg').alt = 'Poster: ' + o.title; $('#lbCap').textContent = o.title; $('#lb').hidden = false; $('#lbClose').focus(); } }
+  if (e.target.closest('[data-give]')) { location.hash = 'outreaches'; show(); $('#give').scrollIntoView({behavior:'smooth', block:'center'}); }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const val = cp.dataset.copy;
+    Promise.resolve().then(() => navigator.clipboard.writeText(val)).then(() => { cp.textContent = 'Copied'; toast('Account number copied'); setTimeout(() => { cp.textContent = 'Copy'; }, 2000); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents(cp.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Selected. Press and hold to copy: ' + val); });
+  }
+  const jz = e.target.closest('[data-juz]');
+  if (jz) { juzSel = +jz.dataset.juz === juzSel ? 0 : +jz.dataset.juz; renderRamadan(); if (juzSel) $('#juzAct').scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  const jd = e.target.closest('[data-juzdone]');
+  if (jd) api.completeJuz(+jd.dataset.juzdone).then(() => { toast('Barakallahu feek!'); return refresh(); }).catch(err => toast(err.message));
   if (e.target.id === 'retry') refresh();
 });
 $('#lbClose').addEventListener('click', () => { $('#lb').hidden = true; });
@@ -605,6 +807,13 @@ $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') $('#lb').hid
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#lb').hidden = true; closeExco(); } });
 
 document.addEventListener('submit', async e => {
+  const cl = e.target.closest('[data-claim]');
+  if (cl) {
+    e.preventDefault();
+    const name = cl.querySelector('input').value.trim(); if (!name) return;
+    try { await api.claimJuz(+cl.dataset.claim, name); toast(`Juz ${cl.dataset.claim} is yours, ${name}. May Allah make it easy.`); await refresh(); } catch(err) { toast(err.message); await refresh(); }
+    return;
+  }
   const j = e.target.closest('[data-join]');
   if (!j) return;
   e.preventDefault();
@@ -724,7 +933,20 @@ async function renderExco(){
       </form>`;
     }
     if (aTab === 'settings') {
-      html += `<form id="npForm" class="panel"><h3>Change the exco passcode</h3><label>New passcode<input type="password" id="npIn" minlength="6" required autocomplete="new-password"></label><button class="btn" type="submit">Change passcode</button><p class="note">Share the new one with the excos privately. Change it whenever someone steps down.</p></form>
+      const g = D.site || {}, prev = store.get('qmc-ram-preview') === '1';
+      html += `<form id="giveForm" class="panel"><h3>How to give</h3><p class="note">Shown on the Outreaches page and in every WhatsApp share. Copy the account name exactly as the bank shows it.</p>
+        <div class="row"><label>Bank<input id="gBank" maxlength="80" value="${esc(g.bank)}"></label><label>Account number<input id="gNum" maxlength="20" inputmode="numeric" value="${esc(g.account_number)}"></label></div>
+        <label>Account name<input id="gName" maxlength="80" value="${esc(g.account_name)}"></label>
+        <label>Note <span class="opt">optional, e.g. the reference to use</span><input id="gNote" maxlength="200" value="${esc(g.give_note)}"></label>
+        <button class="btn" type="submit">Save giving details</button></form>
+      <form id="ramForm" class="panel"><h3>Ramadan</h3>
+        <label>First day of Ramadan <span class="opt">optional: set it once the moon is sighted in Nigeria. Otherwise the Umm al-Qura calendar is used.</span><input type="date" id="rStart" value="${esc(g.ramadan_start)}"></label>
+        <button class="btn" type="submit">Save Ramadan start</button>
+        <label class="check"><input type="checkbox" id="rPrev" ${prev ? 'checked' : ''}> Preview Ramadan mode on this device</label>
+        <div class="join"><input type="number" id="rJuz" min="1" max="30" placeholder="Juz number" aria-label="Juz number to release"><button type="button" class="ghost" id="rRelease">Release a juz</button></div>
+        <button type="button" class="danger" id="rReset">Start a new khatm (clears all claims)</button>
+      </form>
+      <form id="npForm" class="panel"><h3>Change the exco passcode</h3><label>New passcode<input type="password" id="npIn" minlength="6" required autocomplete="new-password"></label><button class="btn" type="submit">Change passcode</button><p class="note">Share the new one with the excos privately. Change it whenever someone steps down.</p></form>
       <button type="button" class="ghost" id="lock">Lock exco corner</button>`;
     }
   } catch(err) { html += `<p class="empty">${esc(err.message)}</p>`; if (/passcode/i.test(err.message)) { pass = null; } }
@@ -744,6 +966,8 @@ $('#excoBody').addEventListener('submit', async e => {
     const r = await A().saveOutreach(pass, {id:editId || undefined, title:v('#oTitle'), date:v('#oDate'), location:v('#oLoc'), target:+v('#oTarget') || 0, status:v('#oStatus'), description:v('#oDesc'), cover});
     if (!editId && typeof r === 'string') editId = r;
   }, 'Outreach saved');
+  if (id === 'giveForm') act(() => A().saveSite(pass, {bank:v('#gBank'), account_number:v('#gNum').replace(/\s+/g, ''), account_name:v('#gName'), give_note:v('#gNote')}), 'Giving details saved');
+  if (id === 'ramForm') act(() => A().saveSite(pass, {ramadan_start:v('#rStart')}), 'Ramadan start saved');
   if (id === 'exForm') act(() => A().saveExco(pass, {id:exEdit || undefined, name:v('#exName'), role:v('#exRole'), phone:v('#exPhone'), sort:+v('#exSort') || 0}).then(() => { exEdit = ''; }), 'Exco saved');
   if (id === 'cForm') act(() => A().addContribution(pass, {outreach_id:moneyOid, name:v('#cName'), amount:+v('#cAmt'), show_name:$('#cShow').checked}), 'Contribution recorded');
   if (id === 'xForm') act(() => A().addExpense(pass, {outreach_id:moneyOid, item:v('#xItem'), amount:+v('#xAmt')}), 'Expense recorded');
@@ -756,6 +980,8 @@ $('#excoBody').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.at) { aTab = t.dataset.at; renderExco(); }
   if (t.id === 'oDel') confirmTap(t, () => act(() => A().deleteOutreach(pass, editId).then(() => { editId = ''; }), 'Outreach deleted'));
+  if (t.id === 'rReset') confirmTap(t, () => act(() => A().resetKhatm(pass), 'New khatm started'));
+  if (t.id === 'rRelease') { const n = +$('#rJuz').value; if (n >= 1 && n <= 30) act(() => A().releaseJuz(pass, n), `Juz ${n} released`); else toast('Enter a juz number from 1 to 30'); }
   if (t.id === 'exDel') confirmTap(t, () => act(() => A().deleteExco(pass, exEdit).then(() => { exEdit = ''; }), 'Exco removed'));
   if (t.dataset.delc) confirmTap(t, () => act(() => A().deleteContribution(pass, t.dataset.delc), 'Removed'));
   if (t.dataset.delx) confirmTap(t, () => act(() => A().deleteExpense(pass, t.dataset.delx), 'Removed'));
@@ -766,6 +992,7 @@ $('#excoBody').addEventListener('click', e => {
 });
 $('#excoBody').addEventListener('change', e => {
   if (e.target.id === 'oPick') { editId = e.target.value; renderExco(); }
+  if (e.target.id === 'rPrev') { store.set('qmc-ram-preview', e.target.checked ? '1' : '0'); renderAll(); if (e.target.checked) location.hash = 'ramadan'; show(); }
   if (e.target.id === 'xPick') { exEdit = e.target.value; renderExco(); }
   if (e.target.id === 'mPick') { moneyOid = e.target.value; renderExco(); }
   if (e.target.dataset.st) act(() => A().setSuggestion(pass, e.target.dataset.st, e.target.value), 'Status updated');
