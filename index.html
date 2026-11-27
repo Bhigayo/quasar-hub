@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a1463">
+<title>Quasar Muslim Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, dignified community noticeboard; calm, never flashy
+IDEA: the masjid notice board and collection box: what's on, what's raised, where it went
+PICTURE: a large fundraising meter for the current outreach on a plum field with a gold star lattice
+COLOUR and TYPE: plum #3a1463 leads, white support, gold #d6a93a accent; Outfit titles, Manrope text, Amiri Arabic
+LAYOUT: plum hero (words left, meter right, stacked on phones), sticky tabs, one view at a time
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130a20);--card:light-dark(#ffffff,#1c1130);--soft:light-dark(#f5f0fb,#23173a);
+--ink:light-dark(#1d1029,#f2ebfa);--mute:light-dark(#625770,#b8abc9);--line:light-dark(#e6dcf2,#35264f);
+--plum:#3a1463;--plum2:#552090;--gold:#d6a93a;--gold-ink:light-dark(#83600f,#e8c264);
+--ok:light-dark(#1d7349,#64d49d);--bad:light-dark(#b3261e,#ff8a80);--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,'Segoe UI',Roboto,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.demo{background:var(--gold);color:#2a1700;font-size:14px;text-align:center;padding:8px 16px}
+.hero{background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d6a93a' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 36h8M64 36h8M36 0v8M36 64v8'/%3E%3C/g%3E%3C/svg%3E");color:#fff;padding-block:clamp(28px,5vw,60px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px Outfit,system-ui,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;color:var(--gold)}
+.bism{font:400 clamp(22px,3vw,28px)/1.6 Amiri,serif;color:var(--gold);margin:18px 0 6px}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}
+.lede{font-size:17px;color:#e5d9f5;max-width:52ch;margin:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(214,169,58,.5);color:#f6e6bd;border-radius:99px;padding:6px 12px;font-size:14px}
+.verse{margin:22px 0 0;padding:0 0 0 14px;border-left:2px solid var(--gold);color:#efe5fb;font-size:15px;max-width:52ch}
+.verse cite{display:block;font-style:normal;color:#cbb8e6;font-size:13px;margin-top:4px}
+.feature{background:#fff;color:#1d1029;border-radius:20px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);min-height:320px;display:flex;flex-direction:column;gap:14px}
+.feature .k{font-size:13px;color:#6b5a80;font-weight:700}
+.feature h3{font-size:24px}
+.ring{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.ring svg{width:150px;height:150px}
+.big{font:800 clamp(30px,4.5vw,40px)/1 Outfit,system-ui,'Segoe UI',Roboto,sans-serif;white-space:nowrap}
+.feature .sub{color:#5c4f6c;font-size:15px}
+.cover{display:block;width:100%;aspect-ratio:16/9;padding:0;border-radius:10px;overflow:hidden;background:var(--soft);min-height:0}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.feature .cover{aspect-ratio:21/9}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:4px;align-items:center;overflow-x:auto}
+.tabrow a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;padding:14px 12px;border-bottom:3px solid transparent;min-height:48px}
+.tabrow a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+.tabrow a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.exco-btn{margin-left:auto;flex:none}
+main{padding-block:clamp(24px,4vw,48px)}
+.vhead{margin-bottom:22px}.vhead p{color:var(--mute);margin:6px 0 0}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.oc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.otop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--soft);color:var(--ink)}
+.pill.ongoing{background:var(--gold);color:#2a1700}.pill.completed{color:var(--ok)}
+.oc p{margin:0;color:var(--mute);font-size:15px}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--plum2);border-radius:99px}
+:root[data-theme=dark] .meter i{background:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .meter i{background:var(--gold)}}
+.mrow{display:flex;justify-content:space-between;gap:8px;font-size:15px;flex-wrap:wrap}
+.mrow b{font-family:Outfit,system-ui,'Segoe UI',Roboto,sans-serif;font-size:18px;white-space:nowrap}
+.oc details{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.oc summary{cursor:pointer;font-weight:700;min-height:32px;padding-top:4px}
+.ledger{list-style:none;padding:0;margin:8px 0 0}
+.ledger li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ledger li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{font-size:14px;color:var(--mute)}
+.join{display:flex;gap:8px;flex-wrap:wrap}.join input{flex:1 1 160px}
+.btn,button{font:700 15px Manrope,sans-serif;border:0;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--plum);color:#fff}
+:root[data-theme=dark] .btn,:root[data-theme=dark] button{background:var(--gold);color:#2a1700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.btn,button){background:var(--gold);color:#2a1700}}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.link{background:none;color:var(--gold-ink);padding:0;min-height:32px;text-decoration:underline}
+button.danger{background:transparent;color:var(--bad);border:1px solid currentColor}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-weight:700;font-size:14px}label>:is(input,select,textarea){margin-top:6px;display:block}
+.opt{font-weight:400;color:var(--mute)}
+.panel{background:var(--soft);border-radius:var(--r);padding:clamp(18px,3vw,26px);display:grid;gap:14px;align-content:start}
+.note{margin:0;font-size:14px;color:var(--mute)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{background:var(--soft);color:var(--ink);min-height:38px;font-size:14px;padding:0 14px}
+.filters button[aria-pressed=true]{background:var(--plum);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px;margin-bottom:28px}
+.ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);padding:0;min-height:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;background:linear-gradient(transparent,rgba(20,8,35,.8));color:#fff;font:500 13px Manrope,system-ui,sans-serif;text-align:left}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--mute);grid-column:1/-1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.wins{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wins li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.lb,.modal{position:fixed;inset:0;z-index:20;background:rgba(15,5,28,.82);display:grid;place-items:center;padding:16px}
+.lb[hidden],.modal[hidden]{display:none}
+.lb figure{margin:0;max-width:min(960px,100%);display:grid;gap:10px;color:#fff}
+.lb img{max-width:100%;max-height:78vh;border-radius:12px;justify-self:center}
+.lb .bar{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sheet{background:var(--bg);color:var(--ink);border-radius:18px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:clamp(18px,3vw,28px);display:grid;gap:16px;align-content:start}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.atabs{display:flex;gap:6px;flex-wrap:wrap}
+.atabs button{background:var(--soft);color:var(--ink);min-height:40px;font-size:14px}
+.atabs button[aria-pressed=true]{background:var(--plum);color:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.check{display:flex!important;align-items:center;gap:10px;font-weight:500}.check input{width:22px;min-height:22px;margin:0!important;flex:none}
+.alist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.alist li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.alist li>div{flex:1 1 200px}
+.pend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.pend figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid}
+.pend img{width:100%;aspect-ratio:1;object-fit:cover}
+.pend figcaption{padding:10px;display:grid;gap:8px;font-size:14px}
+.pend .acts{display:flex;gap:8px}.pend .acts button{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px}
+@media(max-width:820px){.hero-grid,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tabrow a{padding:14px 8px}.ring{grid-template-columns:110px minmax(0,1fr)}.ring svg{width:110px;height:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Demo mode: sample data, saved only on this device. Exco passcode is <b>1234</b>.</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 72 72" aria-hidden="true"><g fill="none" stroke="#d6a93a" stroke-width="4"><rect x="16" y="16" width="40" height="40"/><rect x="16" y="16" width="40" height="40" transform="rotate(45 36 36)"/></g><circle cx="36" cy="36" r="7" fill="#d6a93a"/></svg>
+        <span>QMC</span>
+      </div>
+      <p class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <h1>Quasar Muslim Community</h1>
+      <p class="lede">Our outreaches, what we've raised and spent, and the memories we've made together.</p>
+      <div class="chips"><span class="chip" id="ramadan" hidden></span><span class="chip" id="count"></span></div>
+      <blockquote class="verse" id="verse"></blockquote>
+    </div>
+    <div class="feature" id="feature"><p class="k">Loading…</p></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap tabrow">
+    <a href="#outreaches" data-v="outreaches">Outreaches</a>
+    <a href="#gallery" data-v="gallery">Gallery</a>
+    <a href="#suggestions" data-v="suggestions">Suggestion box</a>
+    <button class="exco-btn ghost" id="excoBtn" type="button">Exco</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-outreaches" class="view">
+    <div class="vhead"><h2>Outreaches</h2><p>Every programme: what it needs, who's coming and where the money went.</p></div>
+    <div id="olist" class="olist"></div>
+  </section>
+
+  <section id="v-gallery" class="view" hidden>
+    <div class="vhead"><h2>Memories</h2><p>Photos from our outreaches. New uploads show up once an exco has checked them.</p></div>
+    <div id="gfilter" class="filters"></div>
+    <div id="grid" class="grid"></div>
+    <form id="upForm" class="panel">
+      <h3>Add photos</h3>
+      <p class="note">Please avoid clear faces of the people we're helping. Their dignity comes first.</p>
+      <label>Photos<input type="file" id="upFiles" accept="image/*" multiple required></label>
+      <div class="row">
+        <label>Outreach<select id="upOut"></select></label>
+        <label>Your name <span class="opt">optional</span><input id="upName" maxlength="60" autocomplete="name"></label>
+      </div>
+      <label>Caption <span class="opt">optional</span><input id="upCap" maxlength="200"></label>
+      <button class="btn" type="submit" id="upBtn">Send for approval</button>
+    </form>
+  </section>
+
+  <section id="v-suggestions" class="view" hidden>
+    <div class="vhead"><h2>Suggestion box</h2><p>Ideas, concerns, feedback. No name needed, and only the excos read these.</p></div>
+    <div class="two">
+      <form id="sForm" class="panel">
+        <label>Your suggestion<textarea id="sBody" maxlength="1000" required placeholder="e.g. Could we run a Qur'an recitation competition for the kids?"></textarea></label>
+        <label>Your name <span class="opt">optional, leave blank to stay anonymous</span><input id="sName" maxlength="60"></label>
+        <button class="btn" type="submit">Drop it in the box</button>
+      </form>
+      <div>
+        <h3 style="margin-bottom:12px">You said, we did</h3>
+        <ul class="wins" id="wins"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Quasar Muslim Community · Built by our PRO · Totals are updated by the excos; individual amounts are kept private.</div></footer>
+
+<div class="lb" id="lb" hidden>
+  <figure>
+    <img id="lbImg" alt="">
+    <div class="bar"><figcaption id="lbCap"></figcaption><button type="button" id="lbClose">Close</button></div>
+  </figure>
+</div>
+
+<div class="modal" id="exco" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="excoTitle">
+    <div class="shead"><h2 id="excoTitle">Exco corner</h2><button type="button" class="ghost" id="excoClose">Close</button></div>
+    <div id="excoBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ===== Settings: paste your Supabase details here to go live. Leave blank for demo mode. ===== */
+const CONFIG = { SUPABASE_URL: "https://owiewmxlkwnltpsemrro.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93aWV3bXhsa3dubHRwc2VtcnJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MzM2MzUsImV4cCI6MjExMTMwOTYzNX0.I0VsuY5EXIu8L0hSmPv1qJWmNUUt39pEXdE9EfS2eQw" };
+const LIVE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const naira = n => '₦' + Math.round(Number(n) || 0).toLocaleString('en-NG');
+const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) : 'Date TBC';
+const STATUS = {upcoming:'Upcoming', ongoing:'Happening now', completed:'Completed'};
+const SSTATUS = {new:'New', noted:'Noted', planned:'Planned', done:'Done'};
+let toastT;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); };
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); return true; } catch(e) { return false; } }
+};
+
+/* ===== Islamic touches ===== */
+const VERSES = [
+  ['The example of those who spend their wealth in the way of Allah is like a seed that grows seven ears, in every ear a hundred grains.', "Qur'an 2:261"],
+  ['Charity does not decrease wealth.', 'Sahih Muslim'],
+  ['Every act of goodness is charity.', 'Sahih al-Bukhari & Muslim'],
+  ['The upper hand is better than the lower hand.', 'Sahih al-Bukhari'],
+  ['Allah is in the help of His servant as long as the servant is in the help of his brother.', 'Sahih Muslim']
+];
+{
+  const v = VERSES[Math.floor(Date.now() / 864e5) % VERSES.length];
+  $('#verse').innerHTML = `${esc(v[0])}<cite>${esc(v[1])}</cite>`;
+  const RAMADAN = [['1448', '2027-02-08'], ['1449', '2028-01-28'], ['1450', '2029-01-16']];
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (const [yr, d] of RAMADAN) {
+    const start = new Date(d + 'T00:00:00'), days = Math.round((start - today) / 864e5);
+    if (days > 0) { $('#ramadan').textContent = `Ramadan ${yr} in about ${days} days`; $('#ramadan').title = 'Expected start ' + fmtDate(d) + ', subject to moon sighting'; $('#ramadan').hidden = false; break; }
+    if (days > -30) { $('#ramadan').textContent = 'Ramadan Mubarak'; $('#ramadan').hidden = false; break; }
+  }
+}
+
+/* ===== Demo backend (this device only) ===== */
+function tile(label, a, b){
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='600' height='600' fill='url(#g)'/><g fill='none' stroke='%23d6a93a' stroke-opacity='.45' stroke-width='3'><rect x='200' y='200' width='200' height='200'/><rect x='200' y='200' width='200' height='200' transform='rotate(45 300 300)'/></g><text x='300' y='520' text-anchor='middle' font-family='sans-serif' font-size='30' fill='white' fill-opacity='.85'>${label}</text></svg>`;
+  return 'data:image/svg+xml,' + svg.replace(/#/g, '%23').replace(/\n/g, '');
+}
+function seed(){
+  const o1 = 'o1', o2 = 'o2', o3 = 'o3', o4 = 'o4';
+  return {
+    outreaches: [
+      {id:o4, title:'Visitation outreach: Neuropsychiatric Hospital', date:'2027-01-03', location:'Aro, Abeokuta', target:0, status:'upcoming', cover:'poster-aro.jpg', description:'A visit to the Neuropsychiatric Hospital, Aro, to spend time with patients and support the wards. Details of what we are taking to follow.'},
+      {id:o1, title:'Ramadan iftar feeding 2027', date:'2027-02-20', location:'Ikorodu, Lagos', target:600000, status:'upcoming', description:'Hot iftar packs for 250 people across two communities, plus dates and water for the masjid.'},
+      {id:o2, title:'Back-to-school packs', date:'2026-09-13', location:'Ota, Ogun', target:250000, status:'completed', description:'School bags, exercise books and writing sets for 60 pupils at two primary schools.'},
+      {id:o3, title:'Eid al-Adha meat sharing', date:'2026-05-27', location:'Abeokuta, Ogun', target:400000, status:'completed', description:'Shared Qurbani meat with families in three neighbourhoods.'}
+    ],
+    contributions: [
+      {id:'c1', outreach_id:o1, name:'Aisha', amount:50000, show_name:true}, {id:'c2', outreach_id:o1, name:'Tunde', amount:20000, show_name:true},
+      {id:'c3', outreach_id:o1, name:'Yusuf', amount:100000, show_name:false}, {id:'c4', outreach_id:o1, name:'', amount:150000, show_name:false},
+      {id:'c5', outreach_id:o1, name:'Maryam', amount:65000, show_name:true},
+      {id:'c6', outreach_id:o2, name:'Ibrahim', amount:120000, show_name:true}, {id:'c7', outreach_id:o2, name:'', amount:142500, show_name:false},
+      {id:'c8', outreach_id:o3, name:'Fatimah', amount:210000, show_name:true}, {id:'c9', outreach_id:o3, name:'', amount:200000, show_name:false}
+    ],
+    expenses: [
+      {id:'e1', outreach_id:o2, item:'School bags (60)', amount:110000}, {id:'e2', outreach_id:o2, item:'Exercise books & writing sets', amount:98000},
+      {id:'e3', outreach_id:o2, item:'Transport', amount:21500}, {id:'e4', outreach_id:o2, item:'Printing (banners, labels)', amount:8000},
+      {id:'e5', outreach_id:o3, item:'Ram (2)', amount:340000}, {id:'e6', outreach_id:o3, item:'Bags & packaging', amount:26000}, {id:'e7', outreach_id:o3, item:'Transport', amount:30000}
+    ],
+    volunteers: [{outreach_id:o1, name:'Aisha'}, {outreach_id:o1, name:'Tunde'}, {outreach_id:o1, name:'Sodiq'}],
+    suggestions: [
+      {id:'s1', body:"Could we run a Qur'an recitation competition for the kids?", name:'', status:'planned', created_at:'2026-10-02'},
+      {id:'s2', body:'Post receipts for the big purchases so everyone can see.', name:'Yusuf', status:'done', created_at:'2026-08-11'},
+      {id:'s3', body:'Maybe a visit to the general hospital ward next time?', name:'', status:'new', created_at:'2026-11-20'}
+    ],
+    photos: [
+      {id:'p1', outreach_id:o2, url:tile('Sample photo', '#552090', '#2a0d4a'), caption:'Packing the school bags', uploader:'Aisha', approved:true},
+      {id:'p2', outreach_id:o2, url:tile('Sample photo', '#7a3fb8', '#3a1463'), caption:'Handing over at the school', uploader:'', approved:true},
+      {id:'p3', outreach_id:o3, url:tile('Sample photo', '#3a1463', '#120624'), caption:'Eid morning team', uploader:'Tunde', approved:true},
+      {id:'p4', outreach_id:o3, url:tile('Sample photo', '#6b2d9e', '#2e0f52'), caption:'Bagging the meat', uploader:'', approved:true},
+      {id:'p5', outreach_id:o2, url:tile('Sample pending', '#8a5a00', '#3a1463'), caption:'Group photo after', uploader:'Sodiq', approved:false}
+    ]
+  };
+}
+function demoBackend(){
+  const KEY = 'qmc-demo-v2';
+  let s = null; try { s = JSON.parse(store.get(KEY)); } catch(e) {}
+  if (!s) s = seed();
+  const save = () => store.set(KEY, JSON.stringify(s));
+  const uid = () => Math.random().toString(36).slice(2, 10);
+  const need = p => { if (p !== '1234') throw new Error('Wrong passcode'); };
+  return {
+    async loadPublic(){
+      const totals = s.outreaches.map(o => {
+        const cs = s.contributions.filter(c => c.outreach_id === o.id);
+        return {outreach_id:o.id, raised:cs.reduce((a, c) => a + +c.amount, 0), gifts:cs.length, supporters:cs.filter(c => c.show_name && c.name).map(c => c.name)};
+      });
+      return {outreaches:s.outreaches, expenses:s.expenses, volunteers:s.volunteers, totals,
+        photos:s.photos.filter(p => p.approved), wins:s.suggestions.filter(x => x.status === 'planned' || x.status === 'done')};
+    },
+    async volunteer(outreach_id, name){ s.volunteers.push({outreach_id, name}); save(); },
+    async suggest(body, name){ s.suggestions.unshift({id:uid(), body, name, status:'new', created_at:new Date().toISOString()}); save(); },
+    async uploadPhoto(blob, meta){
+      const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      s.photos.push({id:uid(), url, approved:false, ...meta}); if (!save()) toast('Too big to keep on this device, but it works in this visit');
+    },
+    async uploadCover(blob){ return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); },
+    admin: {
+      async check(p){ return p === '1234'; },
+      async saveOutreach(p, o){ need(p); if (o.id) Object.assign(s.outreaches.find(x => x.id === o.id), o); else s.outreaches.push({...o, id:uid()}); save(); },
+      async deleteOutreach(p, id){ need(p); s.outreaches = s.outreaches.filter(x => x.id !== id); for (const k of ['contributions','expenses','volunteers']) s[k] = s[k].filter(x => x.outreach_id !== id); save(); },
+      async addContribution(p, c){ need(p); s.contributions.push({...c, id:uid(), created_at:new Date().toISOString()}); save(); },
+      async listContributions(p, oid){ need(p); return s.contributions.filter(c => c.outreach_id === oid).slice().reverse(); },
+      async deleteContribution(p, id){ need(p); s.contributions = s.contributions.filter(x => x.id !== id); save(); },
+      async addExpense(p, e){ need(p); s.expenses.push({...e, id:uid()}); save(); },
+      async deleteExpense(p, id){ need(p); s.expenses = s.expenses.filter(x => x.id !== id); save(); },
+      async listSuggestions(p){ need(p); return s.suggestions; },
+      async setSuggestion(p, id, st){ need(p); s.suggestions.find(x => x.id === id).status = st; save(); },
+      async deleteSuggestion(p, id){ need(p); s.suggestions = s.suggestions.filter(x => x.id !== id); save(); },
+      async pendingPhotos(p){ need(p); return s.photos.filter(x => !x.approved); },
+      async reviewPhoto(p, id, ok){ need(p); if (ok) s.photos.find(x => x.id === id).approved = true; else s.photos = s.photos.filter(x => x.id !== id); save(); },
+      async setPasscode(){ throw new Error('Not available in demo mode'); }
+    }
+  };
+}
+
+/* ===== Live backend (Supabase) ===== */
+const loadScript = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(el); });
+async function liveBackend(){
+  await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
+  const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {auth:{persistSession:false}});
+  const q = async pr => { const {data, error} = await pr; if (error) throw new Error(error.message); return data; };
+  const rpc = (fn, args) => q(sb.rpc(fn, args));
+  const url = path => sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+  const withUrl = rows => (rows || []).map(p => ({...p, url:url(p.path)}));
+  return {
+    async loadPublic(){
+      const [outreaches, expenses, volunteers, totals, photos, wins] = await Promise.all([
+        q(sb.from('outreaches').select('*')), q(sb.from('expenses').select('*').order('created_at')),
+        q(sb.from('volunteers').select('outreach_id,name').order('created_at')), rpc('public_totals'),
+        q(sb.from('photos').select('*').eq('approved', true).order('created_at', {ascending:false})), rpc('public_wins')]);
+      return {outreaches, expenses, volunteers, totals, photos:withUrl(photos), wins};
+    },
+    volunteer: (outreach_id, name) => q(sb.from('volunteers').insert({outreach_id, name})),
+    suggest: (body, name) => q(sb.from('suggestions').insert({body, name:name || null})),
+    async uploadPhoto(blob, meta){
+      const path = `${meta.outreach_id || 'general'}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      await q(sb.storage.from('photos').upload(path, blob, {contentType:'image/jpeg'}));
+      await q(sb.from('photos').insert({path, outreach_id:meta.outreach_id || null, caption:meta.caption || null, uploader:meta.uploader || null}));
+    },
+    async uploadCover(blob){
+      const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      await q(sb.storage.from('photos').upload(path, blob, {contentType:'image/jpeg'}));
+      return url(path);
+    },
+    admin: {
+      check: p => rpc('admin_check', {p_pass:p}),
+      saveOutreach: (p, o) => rpc('admin_save_outreach', {p_pass:p, o}),
+      deleteOutreach: (p, id) => rpc('admin_delete_outreach', {p_pass:p, p_id:id}),
+      addContribution: (p, c) => rpc('admin_add_contribution', {p_pass:p, p_outreach:c.outreach_id, p_name:c.name, p_amount:c.amount, p_show:c.show_name}),
+      listContributions: (p, oid) => rpc('admin_list_contributions', {p_pass:p, p_outreach:oid}),
+      deleteContribution: (p, id) => rpc('admin_delete_contribution', {p_pass:p, p_id:id}),
+      addExpense: (p, e) => rpc('admin_add_expense', {p_pass:p, p_outreach:e.outreach_id, p_item:e.item, p_amount:e.amount}),
+      deleteExpense: (p, id) => rpc('admin_delete_expense', {p_pass:p, p_id:id}),
+      listSuggestions: p => rpc('admin_list_suggestions', {p_pass:p}),
+      setSuggestion: (p, id, st) => rpc('admin_set_suggestion', {p_pass:p, p_id:id, p_status:st}),
+      deleteSuggestion: (p, id) => rpc('admin_delete_suggestion', {p_pass:p, p_id:id}),
+      pendingPhotos: async p => withUrl(await rpc('admin_pending_photos', {p_pass:p})),
+      reviewPhoto: (p, id, ok) => rpc('admin_review_photo', {p_pass:p, p_id:id, p_approve:ok}),
+      setPasscode: (p, n) => rpc('admin_set_passcode', {p_pass:p, p_new:n})
+    }
+  };
+}
+
+/* ===== State & rendering ===== */
+let api = null, D = {outreaches:[], expenses:[], volunteers:[], totals:[], photos:[], wins:[]}, gFilter = 'all';
+const order = {ongoing:0, upcoming:1, completed:2};
+function enriched(){
+  const t = Object.fromEntries(D.totals.map(x => [x.outreach_id, x]));
+  return D.outreaches.map(o => {
+    const tt = t[o.id] || {}, ex = D.expenses.filter(e => e.outreach_id === o.id);
+    return {...o, target:+o.target || 0, raised:+tt.raised || 0, gifts:+tt.gifts || 0, supporters:tt.supporters || [],
+      expenses:ex, spent:ex.reduce((a, e) => a + +e.amount, 0), vols:D.volunteers.filter(v => v.outreach_id === o.id).map(v => v.name),
+      nPhotos:D.photos.filter(p => p.outreach_id === o.id).length};
+  }).sort((a, b) => (order[a.status] - order[b.status]) || (a.status === 'completed' ? String(b.date).localeCompare(String(a.date)) : String(a.date).localeCompare(String(b.date))));
+}
+const pct = o => o.target ? Math.min(100, Math.round(o.raised / o.target * 100)) : 0;
+
+function renderFeature(list){
+  const f = list.find(o => o.status !== 'completed') || list[0], el = $('#feature');
+  if (!f) { el.innerHTML = '<p class="k">No outreaches yet</p><h3>The first one is coming soon, in shaa Allah.</h3>'; return; }
+  const p = pct(f), C = 2 * Math.PI * 52;
+  const days = f.date ? Math.round((new Date(f.date + 'T00:00:00') - new Date().setHours(0,0,0,0)) / 864e5) : null;
+  const cover = f.cover ? `<button type="button" class="cover" data-poster="${esc(f.id)}" aria-label="View poster"><img src="${esc(f.cover)}" alt=""></button>` : '';
+  const counter = `<div class="ring"><svg viewBox="0 0 120 120" role="img" aria-label="${days} days to go"><circle cx="60" cy="60" r="52" fill="none" stroke="#3a1463" stroke-width="12"/><circle cx="60" cy="60" r="36" fill="none" stroke="#d6a93a" stroke-width="1.5" stroke-dasharray="3 5"/><text x="60" y="62" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="30" fill="#3a1463">${days}</text><text x="60" y="80" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="11" fill="#5c4f6c">${days === 1 ? 'day to go' : 'days to go'}</text></svg>
+      <div><div class="big">${esc(naira(f.raised))}</div><p class="sub">raised so far<br>Target to be announced</p></div></div>`;
+  el.innerHTML = `<p class="k">${f.status === 'completed' ? 'Latest outreach' : 'Current outreach'} · ${esc(fmtDate(f.date))}</p>
+    ${cover}
+    <h3>${esc(f.title)}</h3>
+    ${!f.target && f.status !== 'completed' && days > 0 ? counter : `<div class="ring">
+      <svg viewBox="0 0 120 120" role="img" aria-label="${p}% of target raised">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#efe7f8" stroke-width="12"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#3a1463" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * p / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="36" fill="none" stroke="#d6a93a" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text x="60" y="66" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="22" fill="#3a1463">${p}%</text>
+      </svg>
+      <div><div class="big">${esc(naira(f.raised))}</div><p class="sub">raised${f.target ? ' of ' + esc(naira(f.target)) : ' so far'}${!f.target ? '' : f.target > f.raised ? `<br>${esc(naira(f.target - f.raised))} to go` : '<br>Target reached, alhamdulillah'}</p></div>
+    </div>`}
+    <p class="sub">${esc(f.location || '')}${f.vols.length ? ` · ${f.vols.length} volunteer${f.vols.length > 1 ? 's' : ''}` : ''}</p>
+    <button type="button" class="btn" data-goto="${esc(f.id)}">See details</button>`;
+}
+
+function renderOutreaches(list){
+  const el = $('#olist');
+  if (!list.length) { el.innerHTML = '<div class="empty">No outreaches yet. Excos can add the first one from the Exco button.</div>'; return; }
+  el.innerHTML = list.map(o => {
+    const anon = Math.max(0, o.gifts - o.supporters.length);
+    const sup = o.gifts ? `${o.supporters.map(esc).join(', ')}${o.supporters.length && anon ? ' and ' : ''}${anon ? `${anon} anonymous` : ''}` : 'No gifts recorded yet';
+    return `<article class="oc" id="o-${esc(o.id)}">
+      <div class="otop"><span class="pill ${esc(o.status)}">${esc(STATUS[o.status] || o.status)}</span><span>${esc(fmtDate(o.date))}${o.location ? ' · ' + esc(o.location) : ''}</span></div>
+      ${o.cover ? `<button type="button" class="cover" data-poster="${esc(o.id)}" aria-label="View poster for ${esc(o.title)}"><img loading="lazy" src="${esc(o.cover)}" alt=""></button>` : ''}
+      <h3>${esc(o.title)}</h3>
+      ${o.description ? `<p>${esc(o.description)}</p>` : ''}
+      ${o.target ? `<div class="meter" role="img" aria-label="${pct(o)}% raised"><i style="width:${pct(o)}%"></i></div>` : ''}
+      <div class="mrow"><span><b>${esc(naira(o.raised))}</b> raised${o.target ? ' of ' + esc(naira(o.target)) : ''}</span><span>${o.target ? pct(o) + '%' : o.status === 'completed' ? '' : 'Target to be announced'}</span></div>
+      <p class="meta">Supporters: ${sup}</p>
+      <details><summary>Where the money went (${esc(naira(o.spent))} spent)</summary>
+        ${o.expenses.length ? `<ul class="ledger">${o.expenses.map(e => `<li><span>${esc(e.item)}</span><span>${esc(naira(e.amount))}</span></li>`).join('')}<li><b>Balance</b><b>${esc(naira(o.raised - o.spent))}</b></li></ul>` : '<p class="meta">Nothing spent yet.</p>'}
+      </details>
+      ${o.status !== 'completed' ? `<form class="join" data-join="${esc(o.id)}"><input maxlength="60" placeholder="Your name" aria-label="Your name to volunteer" required><button type="submit">Volunteer</button></form>` : ''}
+      <p class="meta">${o.vols.length ? `${o.vols.length} volunteer${o.vols.length > 1 ? 's' : ''}: ${o.vols.map(esc).join(', ')}` : 'No volunteers yet'}${o.nPhotos ? ` · <button type="button" class="link" data-photos="${esc(o.id)}">${o.nPhotos} photo${o.nPhotos > 1 ? 's' : ''}</button>` : ''}</p>
+    </article>`;
+  }).join('');
+}
+
+function renderGallery(list){
+  const named = list.filter(o => D.photos.some(p => p.outreach_id === o.id));
+  $('#gfilter').innerHTML = [['all', 'All'], ...named.map(o => [o.id, o.title])].map(([id, t]) => `<button type="button" data-f="${esc(id)}" aria-pressed="${gFilter === id}">${esc(t)}</button>`).join('');
+  const ph = D.photos.filter(p => gFilter === 'all' || p.outreach_id === gFilter);
+  $('#grid').innerHTML = ph.length ? ph.map((p, i) => `<button type="button" class="ph" data-i="${i}"><img loading="lazy" src="${esc(p.url)}" alt="${esc(p.caption || 'Outreach photo')}">${p.caption ? `<span>${esc(p.caption)}</span>` : ''}</button>`).join('') : '<div class="empty">No photos here yet. Be the first to add one below.</div>';
+  $('#grid').dataset.ids = JSON.stringify(ph.map(p => p.id));
+  $('#upOut').innerHTML = list.map(o => `<option value="${esc(o.id)}">${esc(o.title)}</option>`).join('') + '<option value="">General / other</option>';
+}
+
+function renderWins(){
+  $('#wins').innerHTML = D.wins.length ? D.wins.map(w => `<li><span class="pill ${w.status === 'done' ? 'completed' : 'ongoing'}">${esc(SSTATUS[w.status])}</span><span>${esc(w.body)}</span></li>`).join('') : '<li class="meta">When the excos act on a suggestion, it shows up here.</li>';
+}
+
+function renderAll(){
+  const list = enriched();
+  renderFeature(list); renderOutreaches(list); renderGallery(list); renderWins();
+  const done = list.filter(o => o.status === 'completed').length;
+  $('#count').textContent = `${done} outreach${done === 1 ? '' : 'es'} completed`;
+}
+
+async function refresh(){
+  try { D = await api.loadPublic(); renderAll(); }
+  catch(e) { $('#feature').innerHTML = `<p class="k">Couldn't load</p><p class="sub">${esc(e.message)}</p><button type="button" class="btn" id="retry">Try again</button>`; }
+}
+
+/* ===== Views (hash) ===== */
+const VIEWS = ['outreaches', 'gallery', 'suggestions'];
+function show(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'outreaches';
+  for (const n of VIEWS) $('#v-' + n).hidden = n !== v;
+  document.querySelectorAll('.tabrow a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+window.addEventListener('hashchange', show);
+
+/* ===== Public interactions ===== */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]');
+  if (g) { location.hash = 'outreaches'; show(); setTimeout(() => document.getElementById('o-' + g.dataset.goto)?.scrollIntoView({behavior:'smooth'}), 30); }
+  const ph = e.target.closest('[data-photos]');
+  if (ph) { gFilter = ph.dataset.photos; renderGallery(enriched()); location.hash = 'gallery'; }
+  const f = e.target.closest('[data-f]');
+  if (f) { gFilter = f.dataset.f; renderGallery(enriched()); }
+  const t = e.target.closest('.ph[data-i]');
+  if (t) {
+    const id = JSON.parse($('#grid').dataset.ids)[+t.dataset.i], p = D.photos.find(x => x.id === id);
+    if (p) { $('#lbImg').src = p.url; $('#lbImg').alt = p.caption || 'Outreach photo'; $('#lbCap').textContent = [p.caption, p.uploader && 'by ' + p.uploader].filter(Boolean).join(' · '); $('#lb').hidden = false; $('#lbClose').focus(); }
+  }
+  const pb = e.target.closest('[data-poster]');
+  if (pb) { const o = D.outreaches.find(x => x.id === pb.dataset.poster); if (o && o.cover) { $('#lbImg').src = o.cover; $('#lbImg').alt = 'Poster: ' + o.title; $('#lbCap').textContent = o.title; $('#lb').hidden = false; $('#lbClose').focus(); } }
+  if (e.target.id === 'retry') refresh();
+});
+$('#lbClose').addEventListener('click', () => { $('#lb').hidden = true; });
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') $('#lb').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#lb').hidden = true; closeExco(); } });
+
+document.addEventListener('submit', async e => {
+  const j = e.target.closest('[data-join]');
+  if (!j) return;
+  e.preventDefault();
+  const name = j.querySelector('input').value.trim(); if (!name) return;
+  try { await api.volunteer(j.dataset.join, name); toast('Jazakallahu khairan, ' + name + '!'); await refresh(); } catch(err) { toast(err.message); }
+});
+
+$('#sForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = $('#sBody').value.trim(); if (body.length < 3) return;
+  try { await api.suggest(body, $('#sName').value.trim()); e.target.reset(); toast('Thank you, your suggestion is in the box'); } catch(err) { toast(err.message); }
+});
+
+async function shrink(file, max = 1600){
+  const src = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Could not read ' + file.name)); i.src = src; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+  } finally { URL.revokeObjectURL(src); }
+}
+$('#upForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const files = [...$('#upFiles').files].slice(0, 10), btn = $('#upBtn');
+  if (!files.length) return;
+  btn.disabled = true;
+  try {
+    for (let i = 0; i < files.length; i++) {
+      btn.textContent = `Uploading ${i + 1} of ${files.length}…`;
+      await api.uploadPhoto(await shrink(files[i]), {outreach_id:$('#upOut').value, caption:$('#upCap').value.trim(), uploader:$('#upName').value.trim()});
+    }
+    e.target.reset(); toast(`${files.length} photo${files.length > 1 ? 's' : ''} sent. An exco will check ${files.length > 1 ? 'them' : 'it'} soon.`);
+  } catch(err) { toast(err.message); }
+  btn.disabled = false; btn.textContent = 'Send for approval';
+});
+
+/* ===== Exco corner ===== */
+let pass = null; try { pass = sessionStorage.getItem('qmc-pass'); } catch(e) {}
+let aTab = 'outreach', moneyOid = null, editId = '';
+const openExco = () => { $('#exco').hidden = false; renderExco(); };
+function closeExco(){ $('#exco').hidden = true; }
+$('#excoBtn').addEventListener('click', openExco);
+$('#excoClose').addEventListener('click', closeExco);
+$('#exco').addEventListener('click', e => { if (e.target.id === 'exco') closeExco(); });
+
+const A = () => api.admin;
+async function act(fn, ok){
+  try { await fn(); if (ok) toast(ok); await refresh(); await renderExco(); }
+  catch(err) { toast(err.message); if (/passcode/i.test(err.message)) { pass = null; try { sessionStorage.removeItem('qmc-pass'); } catch(e) {} renderExco(); } }
+}
+
+async function renderExco(){
+  const b = $('#excoBody');
+  if (!pass) {
+    b.innerHTML = `<form id="pForm" class="panel"><label>Exco passcode<input type="password" id="pIn" autocomplete="current-password" required></label><button class="btn" type="submit">Unlock</button><p class="note">Members don't need this. It's only for adding outreaches, recording money, approving photos and reading suggestions.</p></form>`;
+    $('#pIn').focus(); return;
+  }
+  const list = enriched();
+  const tabs = [['outreach', 'Outreaches'], ['money', 'Money'], ['photos', 'Photos'], ['sugg', 'Suggestions'], ['settings', 'Settings']];
+  let html = `<div class="atabs">${tabs.map(([k, t]) => `<button type="button" data-at="${k}" aria-pressed="${aTab === k}">${t}</button>`).join('')}</div>`;
+  try {
+    if (aTab === 'outreach') {
+      const o = list.find(x => x.id === editId) || {};
+      html += `<label>Edit<select id="oPick"><option value="">+ New outreach</option>${list.map(x => `<option value="${esc(x.id)}" ${x.id === editId ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
+      <form id="oForm" class="panel">
+        <label>Title<input id="oTitle" required maxlength="120" value="${esc(o.title)}"></label>
+        <div class="row"><label>Date<input type="date" id="oDate" value="${esc(o.date)}"></label><label>Location<input id="oLoc" maxlength="120" value="${esc(o.location)}"></label></div>
+        <div class="row"><label>Target (₦)<input type="number" min="0" step="500" id="oTarget" value="${esc(o.target || '')}"></label>
+        <label>Status<select id="oStatus">${Object.entries(STATUS).map(([k, t]) => `<option value="${k}" ${(o.status || 'upcoming') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+        <label>Description<textarea id="oDesc" maxlength="1000">${esc(o.description)}</textarea></label>
+        <label>Poster / cover image <span class="opt">${o.cover ? 'optional, replaces the current one' : 'optional'}</span><input type="file" id="oCover" accept="image/*"></label>
+        ${o.cover ? '<label class="check"><input type="checkbox" id="oNoCover"> Remove the current poster</label>' : ''}
+        <p class="note">Leave the target at 0 if it hasn't been decided. The page will say "Target to be announced".</p>
+        <div class="join"><button class="btn" type="submit">${o.id ? 'Save changes' : 'Add outreach'}</button>${o.id ? '<button type="button" class="danger" id="oDel">Delete</button>' : ''}</div>
+      </form>`;
+    }
+    if (aTab === 'money') {
+      if (!list.length) html += '<p class="empty">Add an outreach first.</p>';
+      else {
+        if (!list.some(x => x.id === moneyOid)) moneyOid = list[0].id;
+        const o = list.find(x => x.id === moneyOid), cs = await A().listContributions(pass, moneyOid);
+        html += `<label>Outreach<select id="mPick">${list.map(x => `<option value="${esc(x.id)}" ${x.id === moneyOid ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
+        <p class="meta"><b>${esc(naira(o.raised))}</b> raised · <b>${esc(naira(o.spent))}</b> spent · balance <b>${esc(naira(o.raised - o.spent))}</b></p>
+        <form id="cForm" class="panel"><h3>Record a contribution</h3>
+          <div class="row"><label>Name <span class="opt">optional</span><input id="cName" maxlength="60"></label><label>Amount (₦)<input type="number" min="1" step="1" id="cAmt" required></label></div>
+          <label class="check"><input type="checkbox" id="cShow"> Show their name on the supporters list (amount always stays private)</label>
+          <button class="btn" type="submit">Add contribution</button></form>
+        <ul class="alist">${cs.length ? cs.map(c => `<li><div><b>${esc(naira(c.amount))}</b> · ${esc(c.name || 'Anonymous')}${c.show_name ? ' · name shown' : ''}</div><button type="button" class="danger" data-delc="${esc(c.id)}">Remove</button></li>`).join('') : '<li class="meta">No contributions recorded yet.</li>'}</ul>
+        <form id="xForm" class="panel"><h3>Record spending</h3>
+          <div class="row"><label>What it was for<input id="xItem" maxlength="120" required></label><label>Amount (₦)<input type="number" min="1" step="1" id="xAmt" required></label></div>
+          <button class="btn" type="submit">Add expense</button></form>
+        <ul class="alist">${o.expenses.length ? o.expenses.map(x => `<li><div>${esc(x.item)} · <b>${esc(naira(x.amount))}</b></div><button type="button" class="danger" data-delx="${esc(x.id)}">Remove</button></li>`).join('') : '<li class="meta">No spending recorded yet.</li>'}</ul>`;
+      }
+    }
+    if (aTab === 'photos') {
+      const pend = await A().pendingPhotos(pass);
+      html += `<p class="note">Approve photos to show them in the gallery. Check that the people we helped aren't clearly identifiable.</p>
+      <div class="pend">${pend.length ? pend.map(p => `<figure><img src="${esc(p.url)}" alt="${esc(p.caption || 'Pending photo')}"><figcaption><span>${esc(p.caption || 'No caption')}${p.uploader ? ' · ' + esc(p.uploader) : ''}<br><span class="opt">${esc((list.find(o => o.id === p.outreach_id) || {}).title || 'General')}</span></span><div class="acts"><button type="button" data-ok="${esc(p.id)}">Approve</button><button type="button" class="danger" data-no="${esc(p.id)}">Reject</button></div></figcaption></figure>`).join('') : '<p class="empty">Nothing waiting for approval.</p>'}</div>
+      <p class="note">To take down a photo that's already live, open it here: ${D.photos.length ? D.photos.map(p => `<button type="button" class="link" data-no="${esc(p.id)}">remove “${esc(p.caption || 'untitled')}”</button>`).join(' · ') : 'none live yet'}</p>`;
+    }
+    if (aTab === 'sugg') {
+      const ss = await A().listSuggestions(pass);
+      html += `<p class="note">Mark a suggestion Planned or Done and it appears on the public "You said, we did" list, without the name.</p>
+      <ul class="alist">${ss.length ? ss.map(x => `<li><div>${esc(x.body)}<br><span class="opt">${esc(x.name || 'Anonymous')} · ${esc(fmtDate(String(x.created_at).slice(0, 10)))}</span></div>
+        <div class="join"><select data-st="${esc(x.id)}" aria-label="Status">${Object.entries(SSTATUS).map(([k, t]) => `<option value="${k}" ${x.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="danger" data-dels="${esc(x.id)}">Delete</button></div></li>`).join('') : '<li class="meta">The box is empty.</li>'}</ul>`;
+    }
+    if (aTab === 'settings') {
+      html += `<form id="npForm" class="panel"><h3>Change the exco passcode</h3><label>New passcode<input type="password" id="npIn" minlength="6" required autocomplete="new-password"></label><button class="btn" type="submit">Change passcode</button><p class="note">Share the new one with the excos privately. Change it whenever someone steps down.</p></form>
+      <button type="button" class="ghost" id="lock">Lock exco corner</button>`;
+    }
+  } catch(err) { html += `<p class="empty">${esc(err.message)}</p>`; if (/passcode/i.test(err.message)) { pass = null; } }
+  b.innerHTML = html;
+}
+
+$('#excoBody').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = e.target.id, v = s => $(s).value.trim();
+  if (id === 'pForm') {
+    const p = $('#pIn').value;
+    try { if (await A().check(p)) { pass = p; try { sessionStorage.setItem('qmc-pass', p); } catch(x) {} renderExco(); } else toast('Wrong passcode'); } catch(err) { toast(err.message); }
+  }
+  if (id === 'oForm') act(async () => {
+    const cur = (D.outreaches.find(x => x.id === editId) || {}).cover || '', file = $('#oCover').files[0];
+    const cover = file ? await api.uploadCover(await shrink(file, 2000)) : ($('#oNoCover')?.checked ? '' : cur);
+    const r = await A().saveOutreach(pass, {id:editId || undefined, title:v('#oTitle'), date:v('#oDate'), location:v('#oLoc'), target:+v('#oTarget') || 0, status:v('#oStatus'), description:v('#oDesc'), cover});
+    if (!editId && typeof r === 'string') editId = r;
+  }, 'Outreach saved');
+  if (id === 'cForm') act(() => A().addContribution(pass, {outreach_id:moneyOid, name:v('#cName'), amount:+v('#cAmt'), show_name:$('#cShow').checked}), 'Contribution recorded');
+  if (id === 'xForm') act(() => A().addExpense(pass, {outreach_id:moneyOid, item:v('#xItem'), amount:+v('#xAmt')}), 'Expense recorded');
+  if (id === 'npForm') act(() => A().setPasscode(pass, $('#npIn').value).then(() => { pass = $('#npIn').value; try { sessionStorage.setItem('qmc-pass', pass); } catch(x) {} }), 'Passcode changed');
+});
+
+const armed = new WeakSet();
+const confirmTap = (btn, fn) => { if (armed.has(btn)) return fn(); armed.add(btn); const was = btn.textContent; btn.textContent = 'Tap again to confirm'; setTimeout(() => { armed.delete(btn); if (btn.isConnected) btn.textContent = was; }, 3000); };
+$('#excoBody').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.at) { aTab = t.dataset.at; renderExco(); }
+  if (t.id === 'oDel') confirmTap(t, () => act(() => A().deleteOutreach(pass, editId).then(() => { editId = ''; }), 'Outreach deleted'));
+  if (t.dataset.delc) confirmTap(t, () => act(() => A().deleteContribution(pass, t.dataset.delc), 'Removed'));
+  if (t.dataset.delx) confirmTap(t, () => act(() => A().deleteExpense(pass, t.dataset.delx), 'Removed'));
+  if (t.dataset.dels) confirmTap(t, () => act(() => A().deleteSuggestion(pass, t.dataset.dels), 'Deleted'));
+  if (t.dataset.ok) act(() => A().reviewPhoto(pass, t.dataset.ok, true), 'Photo approved');
+  if (t.dataset.no) confirmTap(t, () => act(() => A().reviewPhoto(pass, t.dataset.no, false), 'Photo removed'));
+  if (t.id === 'lock') { pass = null; try { sessionStorage.removeItem('qmc-pass'); } catch(x) {} renderExco(); }
+});
+$('#excoBody').addEventListener('change', e => {
+  if (e.target.id === 'oPick') { editId = e.target.value; renderExco(); }
+  if (e.target.id === 'mPick') { moneyOid = e.target.value; renderExco(); }
+  if (e.target.dataset.st) act(() => A().setSuggestion(pass, e.target.dataset.st, e.target.value), 'Status updated');
+});
+
+/* ===== Start ===== */
+show();
+(async () => {
+  try { api = LIVE ? await liveBackend() : demoBackend(); }
+  catch(e) { $('#feature').innerHTML = `<p class="k">Couldn't connect</p><p class="sub">${esc(e.message)}</p>`; return; }
+  $('#demo').hidden = LIVE;
+  await refresh();
+})();
+}
+</script>
+</body>
+</html>
